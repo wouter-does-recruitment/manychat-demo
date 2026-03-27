@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engineering Recruiting · Manychat × Does Recruitment</title>
+
+<!-- Closest public alternatives to Manychat's brand fonts:
+     ABC Gravity → Instrument Serif (geometric, bold display)
+     Rooftop     → DM Sans (humanist grotesque body)
+     CoFo Sans Mono → JetBrains Mono (mono subheads) -->
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ─────────────────────────────────────────────
+   MANYCHAT BRAND TOKENS
+   Source: COLLINS rebrand Nov 2022 + careers site
+   Primary: off-white bg, black text, vivid accents
+───────────────────────────────────────────── */
+:root {
+  /* Core */
+  --bg:          #F5F4EF;   /* warm off-white — Manychat's signature background */
+  --white:       #FFFFFF;
+  --black:       #0D0D0D;
+  --ink:         #1A1A1A;
+
+  /* Manychat accent palette (from brand imagery) */
+  --mc-lime:     #C8F135;   /* signature lime/yellow-green */
+  --mc-orange:   #FF5C35;   /* vivid coral-orange */
+  --mc-blue:     #3557FF;   /* electric blue */
+  --mc-purple:   #9747FF;   /* brand purple */
+  --mc-teal:     #00C2A8;   /* teal accent */
+
+  /* Greys */
+  --grey-100:    #F0EFE9;
+  --grey-200:    #E2E1DA;
+  --grey-300:    #C8C7BF;
+  --grey-500:    #8A8980;
+  --grey-700:    #4A4A44;
+
+  /* Typography */
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Courier New', monospace;
+
+  /* Spacing */
+  --r: 6px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--black);
+  color: var(--white);
+  padding: 0 2.5rem;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+}
+
+.logo-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.mc-wordmark {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+  color: var(--white);
+}
+
+.mc-wordmark em {
+  font-style: italic;
+  color: var(--mc-lime);
+}
+
+.header-sep {
+  width: 1px; height: 20px;
+  background: rgba(255,255,255,0.2);
+}
+
+.header-sub {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.5);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pill {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.65rem;
+  border-radius: 100px;
+}
+
+.pill-lime  { background: var(--mc-lime); color: var(--black); }
+.pill-outline { border: 1px solid rgba(255,255,255,0.25); color: rgba(255,255,255,0.6); }
+
+/* ── HERO ── */
+.hero {
+  background: var(--black);
+  color: var(--white);
+  padding: 3.5rem 2.5rem 3rem;
+  border-bottom: 1px solid #222;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  right: -80px; top: -80px;
+  width: 360px; height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,241,53,0.15) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 3rem;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--mc-lime);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 20px; height: 1px;
+  background: var(--mc-lime);
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--mc-lime);
+}
+
+.hero-meta {
+  margin-top: 1.25rem;
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.45);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hero-meta span { display: flex; align-items: center; gap: 0.3rem; }
+
+.hero-kpis {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  text-align: right;
+}
+
+.hero-kpi .num {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  line-height: 1;
+  color: var(--white);
+  letter-spacing: -0.03em;
+}
+
+.hero-kpi .num em { font-style: italic; color: var(--mc-lime); }
+
+.hero-kpi .lbl {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 0.2rem;
+}
+
+/* ── NAV TABS ── */
+.tabs-wrap {
+  background: var(--white);
+  border-bottom: 1.5px solid var(--grey-200);
+  padding: 0 2.5rem;
+  position: sticky;
+  top: 60px;
+  z-index: 100;
+}
+
+.tabs {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  gap: 0;
+}
+
+.tab {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--grey-500);
+  padding: 0.9rem 1.1rem;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1.5px;
+  transition: color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  user-select: none;
+}
+
+.tab:hover { color: var(--ink); }
+
+.tab.active {
+  color: var(--ink);
+  border-bottom-color: var(--black);
+}
+
+.tab .badge {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+  background: var(--grey-200);
+  color: var(--grey-700);
+}
+
+.tab.active .badge {
+  background: var(--black);
+  color: var(--white);
+}
+
+/* ── MAIN ── */
+main {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 2.5rem 2.5rem;
+}
+
+.section { display: none; }
+.section.active { display: block; }
+
+/* ── DEMO NOTICE ── */
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--white);
+  border: 1.5px solid var(--grey-200);
+  border-left: 3px solid var(--mc-orange);
+  border-radius: var(--r);
+  padding: 0.75rem 1rem;
+  margin-bottom: 2rem;
+  font-size: 0.78rem;
+  color: var(--grey-700);
+}
+
+.notice strong { color: var(--mc-orange); }
+
+/* ── KPI ROW ── */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px;
+  background: var(--grey-200);
+  border: 1.5px solid var(--grey-200);
+  border-radius: var(--r);
+  overflow: hidden;
+  margin-bottom: 2.5rem;
+}
+
+.kpi-cell {
+  background: var(--white);
+  padding: 1.25rem 1.5rem;
+}
+
+.kpi-cell .val {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 0.35rem;
+}
+
+.kpi-cell .lbl {
+  font-size: 0.72rem;
+  color: var(--grey-500);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-weight: 500;
+}
+
+.kpi-cell .delta {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  margin-top: 0.3rem;
+}
+
+.up   { color: #22a861; }
+.neutral { color: var(--grey-500); }
+
+/* ── STREAMS GRID ── */
+.streams {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.stream-card {
+  background: var(--white);
+  border: 1.5px solid var(--grey-200);
+  border-radius: var(--r);
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.stream-card:hover {
+  border-color: var(--grey-300);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.sc-head {
+  padding: 1.25rem 1.5rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--grey-100);
+}
+
+.sc-title-block {}
+
+.sc-stream-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.4rem;
+}
+
+.sc-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.sc-role {
+  font-size: 0.75rem;
+  color: var(--grey-500);
+  margin-top: 0.2rem;
+}
+
+.sc-status {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.65rem;
+  border-radius: 100px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── FUNNEL INSIDE CARD ── */
+.sc-funnel {
+  padding: 1rem 1.5rem;
+}
+
+.funnel-stage {
+  display: grid;
+  grid-template-columns: 110px 1fr 42px 42px;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.3rem 0;
+}
+
+.fs-label {
+  font-size: 0.72rem;
+  color: var(--grey-500);
+  font-weight: 500;
+}
+
+.fs-bar-bg {
+  height: 5px;
+  background: var(--grey-100);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.fs-bar {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 1s cubic-bezier(.25,.8,.25,1);
+}
+
+.fs-n {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: right;
+}
+
+.fs-pct {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--grey-500);
+  text-align: right;
+}
+
+/* ── CARD FOOTER ── */
+.sc-foot {
+  padding: 0.75rem 1.5rem;
+  background: var(--grey-100);
+  border-top: 1px solid var(--grey-200);
+  display: flex;
+  gap: 2rem;
+}
+
+.sc-stat .v {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.sc-stat .l {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--grey-500);
+  margin-top: 0.1rem;
+}
+
+/* ── STREAM COLORS ── */
+.s-backend  { --c: var(--mc-lime);   --ct: var(--black); }
+.s-frontend { --c: var(--mc-blue);   --ct: var(--white); }
+.s-mobile   { --c: var(--mc-orange); --ct: var(--white); }
+.s-ml       { --c: var(--mc-purple); --ct: var(--white); }
+
+.sc-stream-label { color: var(--c); }
+
+.sc-status-active       { background: rgba(200,241,53,0.15); color: #5a7000; }
+.sc-status-sourcing     { background: rgba(53,87,255,0.08);  color: var(--mc-blue); }
+.sc-status-interviewing { background: rgba(151,71,255,0.1);  color: var(--mc-purple); }
+
+/* ── CANDIDATES TABLE ── */
+.table-wrap {
+  background: var(--white);
+  border: 1.5px solid var(--grey-200);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+
+.table-toolbar {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--grey-100);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.table-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.filter-group { display: flex; gap: 0.4rem; }
+
+.f-btn {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.3rem 0.75rem;
+  border-radius: 100px;
+  border: 1.5px solid var(--grey-200);
+  background: transparent;
+  color: var(--grey-700);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.f-btn:hover { border-color: var(--grey-300); color: var(--ink); }
+.f-btn.active { background: var(--black); color: var(--white); border-color: var(--black); }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--grey-500);
+  padding: 0.65rem 1.25rem;
+  text-align: left;
+  background: var(--grey-100);
+  border-bottom: 1px solid var(--grey-200);
+  white-space: nowrap;
+}
+
+td {
+  padding: 0.85rem 1.25rem;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--grey-100);
+  font-size: 0.82rem;
+}
+
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: rgba(0,0,0,0.015); }
+
+.cand-name { font-weight: 600; color: var(--ink); font-size: 0.84rem; }
+.cand-from { font-size: 0.7rem; color: var(--grey-500); margin-top: 0.1rem; }
+
+.stage-tag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.st-sourced     { background: #EBF5FF; color: #1a5fa8; }
+.st-screening   { background: #FFF8E6; color: #a07000; }
+.st-interview   { background: #F5EEFF; color: #6b2fb3; }
+.st-final       { background: #E8F8F0; color: #1a7a46; }
+.st-offer       { background: var(--mc-lime); color: var(--black); }
+.st-rejected    { background: #FFF0EE; color: #b83b20; }
+
+.stream-chip {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 3px;
+  background: var(--grey-100);
+  color: var(--grey-700);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.dots {
+  display: flex; gap: 2px; align-items: center;
+}
+.dot-filled { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
+.dot-half   { width: 7px; height: 7px; border-radius: 50%; background: var(--grey-300); }
+.dot-empty  { width: 7px; height: 7px; border-radius: 50%; background: var(--grey-200); }
+
+/* ── CHANNELS ── */
+.channels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.ch-card {
+  background: var(--white);
+  border: 1.5px solid var(--grey-200);
+  border-radius: var(--r);
+  padding: 1.25rem 1.5rem;
+  transition: box-shadow 0.15s;
+}
+
+.ch-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+
+.ch-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--grey-100);
+}
+
+.ch-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ch-name {
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: var(--ink);
+}
+
+.ch-rows { display: flex; flex-direction: column; gap: 0.45rem; }
+
+.ch-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ch-lbl { font-size: 0.72rem; color: var(--grey-500); }
+.ch-val { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--ink); }
+.ch-val.green { color: #1a7a46; }
+
+/* ── CHANNEL QUALITY TABLE ── */
+.quality-table-wrap {
+  background: var(--white);
+  border: 1.5px solid var(--grey-200);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+
+.qt-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--grey-100);
+}
+
+.qt-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* ── ACTIVITY ── */
+.activity-wrap {
+  background: var(--white);
+  border: 1.5px solid var(--grey-200);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+
+.act-head {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--grey-100);
+}
+
+.act-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.act-list { }
+
+.act-item {
+  display: grid;
+  grid-template-columns: 100px 28px 1fr;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.9rem 1.5rem;
+  border-bottom: 1px solid var(--grey-100);
+  transition: background 0.1s;
+}
+
+.act-item:last-child { border-bottom: none; }
+.act-item:hover { background: var(--grey-100); }
+
+.act-time {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--grey-500);
+  padding-top: 0.25rem;
+}
+
+.act-icon {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.65rem;
+  flex-shrink: 0;
+}
+
+.act-text {
+  font-size: 0.8rem;
+  color: var(--grey-700);
+  line-height: 1.45;
+  padding-top: 0.2rem;
+}
+
+.act-text strong { color: var(--ink); font-weight: 600; }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1.5px solid var(--grey-200);
+  padding: 1.25rem 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 3rem;
+  background: var(--white);
+}
+
+.footer-l {
+  font-size: 0.75rem;
+  color: var(--grey-500);
+}
+
+.footer-l strong { color: var(--ink); }
+
+.footer-r {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--grey-300);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.section.active { animation: fadeIn 0.25s ease both; }
+
+/* ──────────────────────────────────────────
+   RESPONSIVE — TABLET (≤900px)
+────────────────────────────────────────── */
+@media (max-width: 900px) {
+  header { padding: 0 1.25rem; }
+  .hero  { padding: 2.5rem 1.25rem 2rem; }
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .hero-kpis {
+    flex-direction: row;
+    text-align: left;
+    gap: 2rem;
+  }
+
+  .hero-kpi .num { font-size: 2rem; }
+
+  .tabs-wrap { padding: 0 1.25rem; }
+
+  main { padding: 1.5rem 1.25rem; }
+
+  .kpi-row { grid-template-columns: repeat(3, 1fr); }
+  .kpi-row .kpi-cell:nth-child(4),
+  .kpi-row .kpi-cell:nth-child(5) { border-top: 1px solid var(--grey-200); }
+
+  .streams { grid-template-columns: 1fr; }
+
+  footer { padding: 1.25rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+}
+
+/* ──────────────────────────────────────────
+   RESPONSIVE — MOBILE (≤600px)
+────────────────────────────────────────── */
+@media (max-width: 600px) {
+  /* Header */
+  header { height: auto; padding: 0.75rem 1rem; flex-wrap: wrap; gap: 0.5rem; }
+  .header-sep { display: none; }
+  .header-sub { font-size: 0.72rem; }
+  .header-right { gap: 0.5rem; }
+  .pill { font-size: 0.6rem; padding: 0.2rem 0.5rem; }
+
+  /* Hero */
+  .hero { padding: 2rem 1rem 1.75rem; }
+  .hero h1 { font-size: 1.75rem; }
+  .hero-eyebrow { font-size: 0.65rem; }
+  .hero-meta { font-size: 0.75rem; flex-wrap: wrap; gap: 0.4rem; }
+
+  .hero-kpis { flex-direction: row; flex-wrap: wrap; gap: 1.25rem; }
+  .hero-kpi .num { font-size: 1.6rem; }
+  .hero-kpi .lbl { font-size: 0.65rem; }
+
+  /* Tabs — scrollable */
+  .tabs-wrap { padding: 0; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tabs { padding: 0 1rem; min-width: max-content; }
+  .tab { font-size: 0.75rem; padding: 0.75rem 0.9rem; }
+
+  /* Main */
+  main { padding: 1.25rem 1rem; }
+
+  /* Notice */
+  .notice { font-size: 0.72rem; }
+
+  /* KPI row — 2 cols on mobile */
+  .kpi-row { grid-template-columns: repeat(2, 1fr); }
+  .kpi-row .kpi-cell:nth-child(5) {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--grey-200);
+  }
+  .kpi-cell .val { font-size: 1.7rem; }
+  .kpi-cell .lbl { font-size: 0.65rem; }
+
+  /* Stream cards */
+  .streams { grid-template-columns: 1fr; gap: 1rem; }
+
+  .sc-head { padding: 1rem; flex-wrap: wrap; gap: 0.5rem; }
+  .sc-title { font-size: 1rem; }
+  .sc-funnel { padding: 0.75rem 1rem; }
+  .funnel-stage { grid-template-columns: 90px 1fr 36px 36px; gap: 0.5rem; }
+  .fs-label { font-size: 0.68rem; }
+  .sc-foot { padding: 0.65rem 1rem; gap: 1.25rem; }
+
+  /* Candidates table — scroll horizontally */
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .table-toolbar { padding: 0.75rem 1rem; flex-wrap: wrap; gap: 0.75rem; }
+  .filter-group { flex-wrap: wrap; }
+  .f-btn { font-size: 0.7rem; padding: 0.25rem 0.6rem; }
+  th, td { padding: 0.65rem 0.9rem; white-space: nowrap; }
+  .cand-name { font-size: 0.8rem; }
+  .cand-from { display: none; } /* hide sub-line on mobile */
+
+  /* Channels */
+  .channels-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .ch-card { padding: 1rem; }
+  .ch-name { font-size: 0.75rem; }
+
+  /* Activity */
+  .act-item { grid-template-columns: 72px 24px 1fr; gap: 0.5rem; padding: 0.75rem 1rem; }
+  .act-time { font-size: 0.6rem; }
+  .act-icon { width: 24px; height: 24px; font-size: 0.6rem; }
+  .act-text { font-size: 0.75rem; }
+
+  /* Footer */
+  footer { padding: 1rem; flex-direction: column; gap: 0.4rem; text-align: center; }
+  .footer-r { display: none; }
+}
+
+/* ── Very small screens (≤360px) ── */
+@media (max-width: 360px) {
+  .channels-grid { grid-template-columns: 1fr; }
+  .hero-kpis { flex-direction: column; gap: 0.75rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── HEADER ─── -->
+<header>
+  <div class="logo-group">
+    <div class="mc-wordmark">many<em>chat</em></div>
+    <div class="header-sep"></div>
+    <div class="header-sub">Engineering Talent · Barcelona</div>
+  </div>
+  <div class="header-right">
+    <span class="pill pill-outline">Does Recruitment</span>
+    <span class="pill pill-lime">Demo build</span>
+  </div>
+</header>
+
+<!-- ─── HERO ─── -->
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">Engineering Recruitment · Week 3 sprint</div>
+      <h1>Pipeline overview<br><em>Barcelona hub</em></h1>
+      <div class="hero-meta">
+        <span>4 active streams</span>
+        <span>·</span>
+        <span>Sprint started 10 Mar 2026</span>
+        <span>·</span>
+        <span>Recruiter: Wouter Jaarsma</span>
+      </div>
+    </div>
+    <div class="hero-kpis">
+      <div class="hero-kpi">
+        <div class="num">312</div>
+        <div class="lbl">Candidates sourced</div>
+      </div>
+      <div class="hero-kpi">
+        <div class="num"><em>71%</em></div>
+        <div class="lbl">Response rate</div>
+      </div>
+      <div class="hero-kpi">
+        <div class="num">6</div>
+        <div class="lbl">Final rounds</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── TABS ─── -->
+<div class="tabs-wrap">
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('overview',this)">Overview <span class="badge">4 streams</span></div>
+    <div class="tab" onclick="showTab('candidates',this)">Candidates <span class="badge">41</span></div>
+    <div class="tab" onclick="showTab('sourcing',this)">Sourcing channels</div>
+    <div class="tab" onclick="showTab('activity',this)">Activity log</div>
+  </div>
+</div>
+
+<main>
+
+<!-- ════════════ OVERVIEW ════════════ -->
+<section id="overview" class="section active">
+
+  <div class="notice">
+    <span>⚠</span>
+    <span><strong>Demo data</strong> — illustrative pipeline built on live Manychat job specs (Barcelona, March 2026). All candidate names are fictional.</span>
+  </div>
+
+  <!-- KPI row -->
+  <div class="kpi-row">
+    <div class="kpi-cell">
+      <div class="val">312</div>
+      <div class="lbl">Total sourced</div>
+      <div class="delta up">↑ 38% vs week 1</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="val">71%</div>
+      <div class="lbl">LI reply rate</div>
+      <div class="delta up">↑ 6pp vs benchmark</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="val">41</div>
+      <div class="lbl">Active pipeline</div>
+      <div class="delta neutral">13% sourced → pipe</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="val">6</div>
+      <div class="lbl">Final rounds</div>
+      <div class="delta neutral">3 streams</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="val">18d</div>
+      <div class="lbl">Avg time-to-hire</div>
+      <div class="delta up">↓ 4 days since wk 1</div>
+    </div>
+  </div>
+
+  <!-- Stream cards -->
+  <div class="streams">
+
+    <!-- BACKEND -->
+    <div class="stream-card s-backend">
+      <div class="sc-head">
+        <div class="sc-title-block">
+          <div class="sc-stream-label">Backend Engineering</div>
+          <div class="sc-title">PHP &amp; Python</div>
+          <div class="sc-role">Senior Backend Developer · Barcelona</div>
+        </div>
+        <div class="sc-status sc-status-interviewing">Interviewing</div>
+      </div>
+      <div class="sc-funnel">
+        <div class="funnel-stage">
+          <div class="fs-label">Sourced</div>
+          <div class="fs-bar-bg"><div class="fs-bar" style="width:100%;background:var(--mc-lime)"></div></div>
+          <div class="fs-n">98</div><div class="fs-pct"></div>
+        </div>
+        <div class="funnel-stage">
+          <div class="fs-label">Replied</div>
+          <div class="fs-bar-bg"><div class="fs-bar" style="width:72%;background:var(--mc-lime)"></div></div>
+          <div class="fs-n">71</div><div class="fs-pct">73%</div>
+        </div>
+        <div class="funnel-stage">
+          <div class="fs-label">Screened</div>
+          <div class="fs-bar-bg"><div class="fs-bar" style="width:40%;background:var(--mc-lime)"></div></div>
+          <div class="fs-n">21</div><div class="fs-pct">30%</div>
+        </div>
+        <div class="funnel-stage">
+          <div class="fs-label">Interview 1</div>
+          <div class="fs-bar-bg"><div class="fs-bar" style="width:22%;background:var(--mc-lime)"></div></div>
+          <div class="fs-n">9</div><div class="fs-pct">43%</div>
+        </div>
+        <div class="funnel-stage">
+          <div class="fs-label">Final round</div>
+          <div class="fs-bar-bg"><div class="fs-bar" style="width:8%;background:var(--mc-lime)"></div></div>
+          <div class="fs-n">3</div><div class="fs-pct">33%</div>
+        </div>
+      </div>
+      <div class="sc-foot">
+        <div class="sc-stat"><div class="v">3</div><div class="l">Final round</div></div>
+        <div class="sc-stat"><div class="v">19d</div><div class="l">Avg TTH</div></div>
+        <div class="sc-stat"><div class="v">73%</div><div class="l">Reply rate</div></div>
+      </div>
+    </div>
+
+    <!-- FRONTEND -->
+    <div class="stream-card s-frontend">
+      <div class="sc-head">
+        <div class="sc-title-block">
+          <div class="sc-stream-label">Frontend Engineering</div>
+          <div class="sc-title">React &amp; TypeScript</div>
+          <div class="sc-role">Senior Frontend Developer · Barcelona</div>
+        </div>
+        <div class="sc-status sc-status-interviewing">Interviewing</div>
+      </div>
+      <div class="sc-funnel">
+        <div class="funnel-stage">
+          <div class="fs-label">Sourced</div>
+          <div class="fs-bar-bg"><div class="fs-bar" style="width:100%;background:var(--mc-blue)"></div></div>
+          <div class="fs-n">84</div><div class="fs-pct"></div>
+        </div>
+        <div class="funnel-stage">
+          <div class="fs-label">Replied</div>
+          <div class="fs-bar-bg"><div class="fs-bar" style="width:65%;background:var(--mc-blue)"></div></div>
+          <div class="fs-n">55</div><div class="fs-pct">65%</div>
+        </div>
+        <div class="funnel-stage">
+          <div class="fs-label">Screened</div>
+          <div class="fs-bar-bg"><div class="fs-bar" style="width:38%;background:var(--mc-blue)"></div></div>
+          <div class="fs-n">18</div><div class="fs-pct">33%</div>
+        </div>
+        <div class="funnel-stage">
+          <div class="fs-label">Interview 1</div>
+          <div class="fs-bar-bg"><div class="fs-bar" style="width:18%;background:var(--mc-blue)"></div></div>
+          <div class="fs-n">7</div><div class="fs-pct">39%</div>
+        </div>
+        <div class="funnel-stage">
+          <div class="fs-label">Final round</div>
+          <div class="fs-bar-bg"><div class="fs-bar" style="width:5%;background:var(--mc-blue)"></div></div>
+          <div class="fs-n">2</div><div class="fs-pct">29%</div>
+        </div>
+      </div>
+      <div class="sc-foot">
+        <div class="sc-stat"><div class="v">2</div><div class="l">Final round</div></div>
+        <div class="sc-stat"><div class="v">16d</div><div class="l">Avg TTH</div></div>
+        <div class="sc-stat"><div class="v">65%</div><div class="l">Reply rate</div></div>
+      </div>
+    </div>
+
+    <!-- MOBILE -->
+    <div class="stream-card s-mobile">
+      <div class="sc-head">
+        <div class="sc-title-block">
+          <div class="sc-stream-label">Mobile Engineering</div>
+          <div class="sc-title">Android &amp; Kotlin</div>
+          <div class="sc-role">Senior Android Developer · Barcelona</div>
+        </div>
+        <div class="sc-status sc-status-sourcing">Sourcing</div>
+      </div>
+      <div class="sc-funnel">
+        <div class="funnel-stage">
+          <div class="fs-label">Sourced</div>
+          <div class="fs-bar-bg"><div class="fs-bar" style="width:100%;background:var(--mc-orange)"></div></div>
+          <div class="fs-n">76</div><div class="fs-pct"></div>
+        </div>
+        <div class="funnel-stage">
+          <div class="fs-label">Replied</div>
+          <div class="fs-bar-bg"><div class="fs-bar" style="width:71%;background:var(--mc-orange)"></div></div>
+          <div class="fs-n">54</div><div class="fs-pct">71%</div>
+        </div>
+        <div class="funnel-stage">
+          <div class="fs-label">Screened</div>
+          <div class="fs-bar-bg"><div class="fs-bar" style="width:24%;background:var(--mc-orange)"></div></div>
+          <div class="fs-n">11</div><div class="fs-pct">20%</div>
+        </div>
+        <div class="funnel-stage">
+          <div class="fs-label">Interview 1</div>
+          <div class="fs-bar-bg"><div class="fs-bar" style="width:14%;background:var(--mc-orange)"></div></div>
+          <div class="fs-n">4</div><div class="fs-pct">36%</div>
+        </div>
+        <div class="funnel-stage">
+          <div class="fs-label">Final round</div>
+          <div class="fs-bar-bg"><div class="fs-bar" style="width:3%;background:var(--mc-orange)"></div></div>
+          <div class="fs-n">1</div><div class="fs-pct">25%</div>
+        </div>
+      </div>
+      <div class="sc-foot">
+        <div class="sc-stat"><div class="v">1</div><div class="l">Final round</div></div>
+        <div class="sc-stat"><div class="v">22d</div><div class="l">Avg TTH</div></div>
+        <div class="sc-stat"><div class="v">71%</div><div class="l">Reply rate</div></div>
+      </div>
+    </div>
+
+    <!-- ML/AI -->
+    <div class="stream-card s-ml">
+      <div class="sc-head">
+        <div class="sc-title-block">
+          <div class="sc-stream-label">ML / AI Engineering</div>
+          <div class="sc-title">Python &amp; LLMs</div>
+          <div class="sc-role">Senior ML Engineer · EU Remote</div>
+        </div>
+        <div class="sc-status sc-status-sourcing">Sourcing</div>
+      </div>
+      <div class="sc-funnel">
+        <div class="funnel-stage">
+          <div class="fs-label">Sourced</div>
+          <div class="fs-bar-bg"><div class="fs-bar" style="width:100%;background:var(--mc-purple)"></div></div>
+          <div class="fs-n">54</div><div class="fs-pct"></div>
+        </div>
+        <div class="funnel-stage">
+          <div class="fs-label">Replied</div>
+          <div class="fs-bar-bg"><div class="fs-bar" style="width:59%;background:var(--mc-purple)"></div></div>
+          <div class="fs-n">32</div><div class="fs-pct">59%</div>
+        </div>
+        <div class="funnel-stage">
+          <div class="fs-label">Screened</div>
+          <div class="fs-bar-bg"><div class="fs-bar" style="width:28%;background:var(--mc-purple)"></div></div>
+          <div class="fs-n">9</div><div class="fs-pct">28%</div>
+        </div>
+        <div class="funnel-stage">
+          <div class="fs-label">Interview 1</div>
+          <div class="fs-bar-bg"><div class="fs-bar" style="width:9%;background:var(--mc-purple)"></div></div>
+          <div class="fs-n">3</div><div class="fs-pct">33%</div>
+        </div>
+        <div class="funnel-stage">
+          <div class="fs-label">Final round</div>
+          <div class="fs-bar-bg"><div class="fs-bar" style="width:0%;background:var(--mc-purple)"></div></div>
+          <div class="fs-n">0</div><div class="fs-pct">—</div>
+        </div>
+      </div>
+      <div class="sc-foot">
+        <div class="sc-stat"><div class="v">0</div><div class="l">Final round</div></div>
+        <div class="sc-stat"><div class="v">—</div><div class="l">Avg TTH</div></div>
+        <div class="sc-stat"><div class="v">59%</div><div class="l">Reply rate</div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════ CANDIDATES ════════════ -->
+<section id="candidates" class="section">
+  <div class="notice">
+    <span>⚠</span>
+    <span><strong>All names are fictional</strong> — for demo purposes only. Stage distribution reflects realistic pipeline health for week 3.</span>
+  </div>
+
+  <div class="table-wrap">
+    <div class="table-toolbar">
+      <div class="table-title">Pipeline — 41 candidates</div>
+      <div class="filter-group">
+        <button class="f-btn active" onclick="filterCands('all',this)">All</button>
+        <button class="f-btn" onclick="filterCands('backend',this)">Backend</button>
+        <button class="f-btn" onclick="filterCands('frontend',this)">Frontend</button>
+        <button class="f-btn" onclick="filterCands('mobile',this)">Mobile</button>
+        <button class="f-btn" onclick="filterCands('ml',this)">ML/AI</button>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Candidate</th>
+          <th>Stream</th>
+          <th>Stage</th>
+          <th>Rating</th>
+          <th>Source</th>
+          <th>Days in pipe</th>
+          <th>Note</th>
+        </tr>
+      </thead>
+      <tbody id="cands-tbody">
+        <tr data-s="backend">
+          <td><div class="cand-name">Lucas Fernández</div><div class="cand-from">Glovo → strong pipeline candidate</div></td>
+          <td><span class="stream-chip">Backend</span></td>
+          <td><span class="stage-tag st-offer">Offer out</span></td>
+          <td><div class="dots"><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div></div></td>
+          <td>LI Recruiter</td><td>24</td>
+          <td style="font-size:0.75rem;color:var(--grey-500)">PHP8 + PostgreSQL, strong product sense</td>
+        </tr>
+        <tr data-s="backend">
+          <td><div class="cand-name">Marta Kowalski</div><div class="cand-from">Typeform, Barcelona</div></td>
+          <td><span class="stream-chip">Backend</span></td>
+          <td><span class="stage-tag st-final">Final round</span></td>
+          <td><div class="dots"><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-half"></div></div></td>
+          <td>LI Recruiter</td><td>19</td>
+          <td style="font-size:0.75rem;color:var(--grey-500)">Python + PHP, excellent system design</td>
+        </tr>
+        <tr data-s="backend">
+          <td><div class="cand-name">Jordi Puig</div><div class="cand-from">Factorial HR, Barcelona</div></td>
+          <td><span class="stream-chip">Backend</span></td>
+          <td><span class="stage-tag st-final">Final round</span></td>
+          <td><div class="dots"><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-empty"></div></div></td>
+          <td>Referral</td><td>14</td>
+          <td style="font-size:0.75rem;color:var(--grey-500)">Strong PHP background, BCN-based</td>
+        </tr>
+        <tr data-s="frontend">
+          <td><div class="cand-name">Amara Diallo</div><div class="cand-from">Wallapop, Barcelona</div></td>
+          <td><span class="stream-chip">Frontend</span></td>
+          <td><span class="stage-tag st-final">Final round</span></td>
+          <td><div class="dots"><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div></div></td>
+          <td>LI Recruiter</td><td>17</td>
+          <td style="font-size:0.75rem;color:var(--grey-500)">React/TS specialist, strong QA culture</td>
+        </tr>
+        <tr data-s="frontend">
+          <td><div class="cand-name">Erik van der Berg</div><div class="cand-from">Booking.com → relocating to BCN</div></td>
+          <td><span class="stream-chip">Frontend</span></td>
+          <td><span class="stage-tag st-final">Final round</span></td>
+          <td><div class="dots"><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-half"></div></div></td>
+          <td>LI Recruiter</td><td>21</td>
+          <td style="font-size:0.75rem;color:var(--grey-500)">Senior React, Dutch, relocating BCN</td>
+        </tr>
+        <tr data-s="mobile">
+          <td><div class="cand-name">Sofia Martínez</div><div class="cand-from">King (Activision), Barcelona</div></td>
+          <td><span class="stream-chip">Mobile</span></td>
+          <td><span class="stage-tag st-final">Final round</span></td>
+          <td><div class="dots"><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-empty"></div></div></td>
+          <td>LI Recruiter</td><td>22</td>
+          <td style="font-size:0.75rem;color:var(--grey-500)">Kotlin/Android, 6yr experience</td>
+        </tr>
+        <tr data-s="backend">
+          <td><div class="cand-name">Tomás Bravo</div><div class="cand-from">Packlink, Madrid</div></td>
+          <td><span class="stream-chip">Backend</span></td>
+          <td><span class="stage-tag st-interview">Interview 1</span></td>
+          <td><div class="dots"><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-half"></div><div class="dot-empty"></div></div></td>
+          <td>GitHub sourcing</td><td>11</td>
+          <td style="font-size:0.75rem;color:var(--grey-500)">Python/Django, open to relocation</td>
+        </tr>
+        <tr data-s="ml">
+          <td><div class="cand-name">Priya Sharma</div><div class="cand-from">NVIDIA, Munich</div></td>
+          <td><span class="stream-chip">ML/AI</span></td>
+          <td><span class="stage-tag st-interview">Interview 1</span></td>
+          <td><div class="dots"><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-empty"></div></div></td>
+          <td>LI Recruiter</td><td>9</td>
+          <td style="font-size:0.75rem;color:var(--grey-500)">LLM fine-tuning, RAG pipelines</td>
+        </tr>
+        <tr data-s="ml">
+          <td><div class="cand-name">David Chen</div><div class="cand-from">Spotify, Stockholm</div></td>
+          <td><span class="stream-chip">ML/AI</span></td>
+          <td><span class="stage-tag st-interview">Interview 1</span></td>
+          <td><div class="dots"><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-half"></div></div></td>
+          <td>LI Recruiter</td><td>7</td>
+          <td style="font-size:0.75rem;color:var(--grey-500)">MLOps, Python, EU remote ok</td>
+        </tr>
+        <tr data-s="frontend">
+          <td><div class="cand-name">Nadia Okonkwo</div><div class="cand-from">Infojobs, Barcelona</div></td>
+          <td><span class="stream-chip">Frontend</span></td>
+          <td><span class="stage-tag st-screening">Screening</span></td>
+          <td><div class="dots"><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-empty"></div><div class="dot-empty"></div></div></td>
+          <td>LI Recruiter</td><td>5</td>
+          <td style="font-size:0.75rem;color:var(--grey-500)">React, 4yr, growth stage background</td>
+        </tr>
+        <tr data-s="mobile">
+          <td><div class="cand-name">Carlos Ruiz</div><div class="cand-from">Cabify, Madrid</div></td>
+          <td><span class="stream-chip">Mobile</span></td>
+          <td><span class="stage-tag st-screening">Screening</span></td>
+          <td><div class="dots"><div class="dot-filled"></div><div class="dot-filled"></div><div class="dot-half"></div><div class="dot-empty"></div><div class="dot-empty"></div></div></td>
+          <td>LI Recruiter</td><td>4</td>
+          <td style="font-size:0.75rem;color:var(--grey-500)">Kotlin + some iOS, relocation needed</td>
+        </tr>
+        <tr data-s="backend">
+          <td><div class="cand-name">Anna Kostadinova</div><div class="cand-from">Skyscanner, Barcelona</div></td>
+          <td><span class="stream-chip">Backend</span></td>
+          <td><span class="stage-tag st-sourced">Sourced</span></td>
+          <td><div class="dots"><div class="dot-empty"></div><div class="dot-empty"></div><div class="dot-empty"></div><div class="dot-empty"></div><div class="dot-empty"></div></div></td>
+          <td>LI Recruiter</td><td>2</td>
+          <td style="font-size:0.75rem;color:var(--grey-500)">Awaiting response</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ════════════ SOURCING ════════════ -->
+<section id="sourcing" class="section">
+  <div class="notice">
+    <span>⚠</span>
+    <span><strong>Demo data</strong> — illustrative sourcing mix across 4 engineering streams, week 3.</span>
+  </div>
+
+  <div class="channels-grid">
+    <div class="ch-card">
+      <div class="ch-header">
+        <div class="ch-dot" style="background:var(--mc-blue)"></div>
+        <div class="ch-name">LinkedIn Recruiter</div>
+      </div>
+      <div class="ch-rows">
+        <div class="ch-row"><span class="ch-lbl">Messages sent</span><span class="ch-val">248</span></div>
+        <div class="ch-row"><span class="ch-lbl">Replied</span><span class="ch-val green">178</span></div>
+        <div class="ch-row"><span class="ch-lbl">Response rate</span><span class="ch-val green">72%</span></div>
+        <div class="ch-row"><span class="ch-lbl">To screening</span><span class="ch-val">44</span></div>
+      </div>
+    </div>
+    <div class="ch-card">
+      <div class="ch-header">
+        <div class="ch-dot" style="background:var(--mc-orange)"></div>
+        <div class="ch-name">GitHub Sourcing</div>
+      </div>
+      <div class="ch-rows">
+        <div class="ch-row"><span class="ch-lbl">Profiles reviewed</span><span class="ch-val">86</span></div>
+        <div class="ch-row"><span class="ch-lbl">Outreached</span><span class="ch-val">34</span></div>
+        <div class="ch-row"><span class="ch-lbl">Response rate</span><span class="ch-val green">62%</span></div>
+        <div class="ch-row"><span class="ch-lbl">To screening</span><span class="ch-val">8</span></div>
+      </div>
+    </div>
+    <div class="ch-card">
+      <div class="ch-header">
+        <div class="ch-dot" style="background:var(--mc-lime)"></div>
+        <div class="ch-name">Referrals</div>
+      </div>
+      <div class="ch-rows">
+        <div class="ch-row"><span class="ch-lbl">Submitted</span><span class="ch-val">12</span></div>
+        <div class="ch-row"><span class="ch-lbl">Qualified</span><span class="ch-val green">8</span></div>
+        <div class="ch-row"><span class="ch-lbl">Conversion</span><span class="ch-val green">67%</span></div>
+        <div class="ch-row"><span class="ch-lbl">To screening</span><span class="ch-val">7</span></div>
+      </div>
+    </div>
+    <div class="ch-card">
+      <div class="ch-header">
+        <div class="ch-dot" style="background:var(--mc-purple)"></div>
+        <div class="ch-name">Inbound (ATS)</div>
+      </div>
+      <div class="ch-rows">
+        <div class="ch-row"><span class="ch-lbl">Applications</span><span class="ch-val">47</span></div>
+        <div class="ch-row"><span class="ch-lbl">Qualified</span><span class="ch-val">11</span></div>
+        <div class="ch-row"><span class="ch-lbl">Pass rate</span><span class="ch-val">23%</span></div>
+        <div class="ch-row"><span class="ch-lbl">To screening</span><span class="ch-val">9</span></div>
+      </div>
+    </div>
+    <div class="ch-card">
+      <div class="ch-header">
+        <div class="ch-dot" style="background:var(--mc-teal)"></div>
+        <div class="ch-name">BCN Tech Events</div>
+      </div>
+      <div class="ch-rows">
+        <div class="ch-row"><span class="ch-lbl">Contacts made</span><span class="ch-val">18</span></div>
+        <div class="ch-row"><span class="ch-lbl">Follow-ups sent</span><span class="ch-val">14</span></div>
+        <div class="ch-row"><span class="ch-lbl">Response rate</span><span class="ch-val green">78%</span></div>
+        <div class="ch-row"><span class="ch-lbl">To screening</span><span class="ch-val">4</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quality table -->
+  <div class="quality-table-wrap">
+    <div class="qt-header">
+      <div class="qt-title">Funnel quality by channel</div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Channel</th>
+          <th>Sourced</th>
+          <th>Screened</th>
+          <th>Interview</th>
+          <th>Final</th>
+          <th>Sourced → Screen</th>
+          <th>Screen → Final</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="font-weight:500">LinkedIn Recruiter</td><td>248</td><td>44</td><td>19</td><td>5</td>
+          <td><span class="stage-tag st-screening">18%</span></td>
+          <td><span class="stage-tag st-sourced">11%</span></td>
+        </tr>
+        <tr>
+          <td style="font-weight:500">GitHub Sourcing</td><td>34</td><td>8</td><td>5</td><td>1</td>
+          <td><span class="stage-tag st-screening">24%</span></td>
+          <td><span class="stage-tag st-screening">13%</span></td>
+        </tr>
+        <tr>
+          <td style="font-weight:500">Referrals</td><td>12</td><td>7</td><td>5</td><td>3</td>
+          <td><span class="stage-tag st-offer">58%</span></td>
+          <td><span class="stage-tag st-final">43%</span></td>
+        </tr>
+        <tr>
+          <td style="font-weight:500">Inbound (ATS)</td><td>47</td><td>9</td><td>4</td><td>0</td>
+          <td><span class="stage-tag st-screening">19%</span></td>
+          <td><span class="stage-tag st-rejected">0%</span></td>
+        </tr>
+        <tr>
+          <td style="font-weight:500">BCN Tech Events</td><td>18</td><td>4</td><td>2</td><td>0</td>
+          <td><span class="stage-tag st-screening">22%</span></td>
+          <td><span class="stage-tag st-rejected">0%</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ════════════ ACTIVITY ════════════ -->
+<section id="activity" class="section">
+  <div class="activity-wrap">
+    <div class="act-head">
+      <div class="act-title">Activity log — last 7 days</div>
+    </div>
+    <div class="act-list">
+
+      <div class="act-item">
+        <div class="act-time">Today 09:14</div>
+        <div class="act-icon" style="background:var(--mc-lime);color:var(--black)">★</div>
+        <div class="act-text"><strong>Lucas Fernández</strong> — offer letter sent · Backend stream · €78K + equity package</div>
+      </div>
+      <div class="act-item">
+        <div class="act-time">Today 08:30</div>
+        <div class="act-icon" style="background:#EBF5FF;color:var(--mc-blue)">→</div>
+        <div class="act-text"><strong>David Chen</strong> moved to Interview 1 · ML/AI stream · Hiring manager briefed, calendar invite sent</div>
+      </div>
+      <div class="act-item">
+        <div class="act-time">Yesterday 17:22</div>
+        <div class="act-icon" style="background:#F5EEFF;color:var(--mc-purple)">📞</div>
+        <div class="act-text"><strong>Priya Sharma</strong> — recruiter screen completed (45 min) · Strong LLM background, available in 4 weeks · Moving to Interview 1</div>
+      </div>
+      <div class="act-item">
+        <div class="act-time">Yesterday 14:10</div>
+        <div class="act-icon" style="background:#E8F8F0;color:#1a7a46">↑</div>
+        <div class="act-text"><strong>Amara Diallo</strong> advanced to final round · Frontend stream · Hiring manager very positive after tech interview</div>
+      </div>
+      <div class="act-item">
+        <div class="act-time">26 Mar 11:05</div>
+        <div class="act-icon" style="background:#FFF8E6;color:#a07000">⚡</div>
+        <div class="act-text"><strong>48 new LI outreach messages sent</strong> · Backend (22) + ML/AI (26) · Dripify sequence A3 · Expected replies within 48h</div>
+      </div>
+      <div class="act-item">
+        <div class="act-time">26 Mar 09:30</div>
+        <div class="act-icon" style="background:#FFF0EE;color:#b83b20">✕</div>
+        <div class="act-text"><strong>Rafael Torres</strong> rejected after Interview 1 · Frontend stream · Insufficient React depth per HM feedback · Candidate informed with feedback</div>
+      </div>
+      <div class="act-item">
+        <div class="act-time">25 Mar 16:45</div>
+        <div class="act-icon" style="background:var(--mc-lime);color:var(--black)">+</div>
+        <div class="act-text"><strong>Marta Kowalski</strong> and <strong>Jordi Puig</strong> moved to final round · Backend stream · Panel scheduled 28 Mar with CTO + EM</div>
+      </div>
+      <div class="act-item">
+        <div class="act-time">25 Mar 10:00</div>
+        <div class="act-icon" style="background:#F5EEFF;color:var(--mc-purple)">🔍</div>
+        <div class="act-text"><strong>ML/AI stream launched</strong> · Boolean strings built for EU Python ML Engineers · LI Recruiter + GitHub sourcing activated</div>
+      </div>
+      <div class="act-item">
+        <div class="act-time">24 Mar 14:30</div>
+        <div class="act-icon" style="background:var(--grey-100);color:var(--grey-700)">📋</div>
+        <div class="act-text"><strong>Weekly sync</strong> with hiring managers · Backend + Frontend reviewed · IC5 bar confirmed for final panel · Salary range aligned at €70–85K</div>
+      </div>
+      <div class="act-item">
+        <div class="act-time">21 Mar 09:00</div>
+        <div class="act-icon" style="background:#EBF5FF;color:var(--mc-blue)">🚀</div>
+        <div class="act-text"><strong>Week 3 sprint started</strong> · Goal: accelerate Backend to offer stage + launch ML/AI stream · 4 active streams, 248 messages queued</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-l"><strong>Does Recruitment</strong> · Wouter Jaarsma · Barcelona · doesstartups.com</div>
+  <div class="footer-r">Demo build · Illustrative data · Built on live Manychat job specs · March 2026</div>
+</footer>
+
+<script>
+  function showTab(id, el) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    el.classList.add('active');
+  }
+
+  function filterCands(s, btn) {
+    document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('#cands-tbody tr').forEach(r => {
+      r.style.display = (s === 'all' || r.dataset.s === s) ? '' : 'none';
+    });
+  }
+</script>
+
+</body>
+</html>
